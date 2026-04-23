@@ -263,10 +263,10 @@ function renderTopicView(categoryId) {
             qContainer.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">No questions yet.</div>`;
         }
         
-        // Toggle Accordion
-        header.addEventListener('click', (e) => {
-            // Prevent toggle if clicking inside the actions area (Add Question button)
-            if(e.target.closest('.subtopic-actions')) return;
+        // Toggle Accordion only when clicking the title/arrow area
+        const titleArea = header.querySelector('.subtopic-title-area');
+        titleArea.style.cursor = 'pointer';
+        titleArea.addEventListener('click', (e) => {
             subSection.classList.toggle('collapsed');
         });
         
