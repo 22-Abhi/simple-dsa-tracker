@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoTracker - DSA Question Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-code"></i>
+                <span>AlgoTracker</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    Dashboard
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="title-section">
+                    <h1 id="page-title">Classical Sheets</h1>
+                </div>
+                <div class="action-section" id="topbar-actions">
+                    <button class="btn-primary" id="add-category-btn">
+                        <i class="fa-solid fa-plus"></i> Add Sheet
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area" id="content-area">
+                <!-- Categories will be rendered here -->
+                <div class="categories-list" id="categories-list"></div>
+                
+                <!-- Topic details (Subtopics + Questions) rendered here -->
+                <div class="topic-view" id="topic-view" style="display: none;">
+                    <div class="topic-header">
+                        <button class="btn-secondary back-btn" id="back-btn">
+                            <i class="fa-solid fa-arrow-left"></i> Back to Sheets
+                        </button>
+                    </div>
+                    <div class="subtopics-container" id="subtopics-container"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Content</h2>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="add-form">
+                    <!-- Category Input Group -->
+                    <div id="category-input-group" class="form-group" style="display: none;">
+                        <label for="category-name">Sheet Name</label>
+                        <input type="text" id="category-name" placeholder="e.g. Binary Search">
+                    </div>
+                    
+                    <!-- Subtopic Input Group -->
+                    <div id="subtopic-input-group" class="form-group" style="display: none;">
+                        <label for="subtopic-name">Subtopic Name</label>
+                        <input type="text" id="subtopic-name" placeholder="e.g. Binary Search on Answer">
+                    </div>
+                    
+                    <!-- Question Input Group -->
+                    <div id="question-input-group" class="form-group" style="display: none;">
+                        <label for="question-title">Question Title</label>
+                        <input type="text" id="question-title" placeholder="e.g. Find First and Last Position">
+                        
+                        <label for="question-link" class="mt-3">Question Link</label>
+                        <input type="url" id="question-link" placeholder="https://leetcode.com/...">
+                        
+                        <label for="question-difficulty" class="mt-3">Difficulty</label>
+                        <select id="question-difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancel-btn">Cancel</button>
+                        <button type="submit" class="btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
