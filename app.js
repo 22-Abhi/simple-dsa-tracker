@@ -55,6 +55,7 @@ const els = {
     topicView: document.getElementById('topic-view'),
     subtopicsContainer: document.getElementById('subtopics-container'),
     backBtn: document.getElementById('back-btn'),
+    navDashboard: document.getElementById('nav-dashboard'),
     
     // Modal
     modalOverlay: document.getElementById('modal-overlay'),
@@ -435,6 +436,10 @@ function handleFormSubmit(e) {
 function setupEventListeners() {
     els.addCategoryBtn.addEventListener('click', () => openModal('category'));
     els.backBtn.addEventListener('click', closeCategory);
+    els.navDashboard.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeCategory();
+    });
     els.closeModalBtn.addEventListener('click', closeModal);
     els.cancelBtn.addEventListener('click', closeModal);
     els.addForm.addEventListener('submit', handleFormSubmit);
